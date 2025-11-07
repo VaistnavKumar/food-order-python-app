@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Add Menu Item</h2>
+<form method="post">
+  <label>Name</label><input name="name" required><br>
+  <label>Price</label><input name="price" required type="number" step="0.01"><br>
+  <label>Category</label><input name="category"><br>
+  <label>Description</label><textarea name="description"></textarea><br>
+  <button type="submit">Add</button>
+</form>
+{% endblock %}

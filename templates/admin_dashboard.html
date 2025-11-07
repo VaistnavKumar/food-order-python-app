@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+<p><a href="{{ url_for('admin_add_item') }}">Add Menu Item</a></p>
+<h3>Menu Items</h3>
+<ul>
+  {% for it in items %}
+    <li>{{ it.name }} - ₹{{ it.price }}</li>
+  {% endfor %}
+</ul>
+<h3>Orders</h3>
+<ul>
+  {% for o in orders %}
+    <li>Order #{{ o.id }} - User: {{ o.user_id }} - ₹{{ o.total }} - Status: {{ o.status }}
+      <a href="{{ url_for('admin_update_order', order_id=o.id, status='Cooking') }}">Cooking</a> |
+      <a href="{{ url_for('admin_update_order', order_id=o.id, status='Out for Delivery') }}">Out for Delivery</a> |
+      <a href="{{ url_for('admin_update_order', order_id=o.id, status='Delivered') }}">Delivered</a>
+    </li>
+  {% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,12 @@
+body { font-family: Arial, sans-serif; margin:0; padding:0;}
+header { background:#b30000; color:white; padding:10px 20px; display:flex; justify-content:space-between; align-items:center;}
+header a { color:white; margin-left:10px; text-decoration:none;}
+main { padding:20px;}
+.grid { display:flex; gap:12px; flex-wrap:wrap;}
+.card { border:1px solid #ddd; padding:12px; width:220px; border-radius:6px; }
+.flash { padding:8px; margin:8px 0;}
+footer { background:#f5f5f5; padding:10px; text-align:center; margin-top:20px;}
+table { width:100%; border-collapse:collapse;}
+table, th, td { border:1px solid #ddd;}
+th, td { padding:8px; text-align:left;}
+button, a.button { padding:8px 12px; background:#007bff; color:white; border-radius:4px; text-decoration:none;}

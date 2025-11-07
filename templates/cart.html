@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Your Cart</h2>
+{% if items %}
+<table>
+  <tr><th>Item</th><th>Qty</th><th>Subtotal</th><th></th></tr>
+  {% for e in items %}
+    <tr>
+      <td>{{ e.item.name }}</td>
+      <td>{{ e.qty }}</td>
+      <td>₹{{ e.subtotal }}</td>
+      <td><a href="{{ url_for('remove_from_cart', item_id=e.item.id) }}">Remove</a></td>
+    </tr>
+  {% endfor %}
+</table>
+<p>Total: ₹{{ total }}</p>
+{% if current_user.is_authenticated %}
+  <a href="{{ url_for('checkout') }}">Checkout</a>
+{% else %}
+  <a href="{{ url_for('login') }}">Login to Checkout</a>
+{% endif %}
+{% else %}
+<p>Cart is empty.</p>
+{% endif %}
+{% endblock %}
